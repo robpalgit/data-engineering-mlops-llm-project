@@ -70,8 +70,22 @@ def create_project_structure():
         else:
             print(f"⚠️ File already exists, omitted: {file_path}")
 
+    # Automated creation of .gitkeep files for empty or destination-only folders
+    print("\n🔍 Checking for folders that need a .gitkeep file...")
+    non_empty_folders = {p.parent for p in files.keys()}
+
+    for folder in folders:
+        if folder not in non_empty_folders:
+            gitkeep_path = folder / ".gitkeep"
+            if not gitkeep_path.exists():
+                gitkeep_path.write_text(
+                    "# Placeholder to track empty directory in Git\n",
+                    encoding="utf-8",
+                )
+                print(f"📌 Added .gitkeep to: {folder}")
+
     print(
-        "\n✅ Project folder structure successfully generated!"
+        "\n✅ Project folder structure successfully generated with Git tracking!"
     )
 
 
