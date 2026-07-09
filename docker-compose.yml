@@ -1,2 +1,13 @@
 version: '3.8'
+
 services:
+  data_pipeline:
+    container_name: data_pipeline_etl
+    build:
+      context: .
+      dockerfile: Dockerfile.pipeline
+    # El secreto del Data Engineer: Mapeo bidireccional de datos
+    volumes:
+      - ./data:/app/data
+    environment:
+      - ENVIRONMENT=production
